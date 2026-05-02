@@ -1,3 +1,7 @@
+# Copyright (c) 2020 The ZMK Contributors
+# Copyright (c) 2026 Dele_XY
+# SPDX-License-Identifier: MIT
+
 file_format: "1"
 id: corne_color
 name: Corne Color

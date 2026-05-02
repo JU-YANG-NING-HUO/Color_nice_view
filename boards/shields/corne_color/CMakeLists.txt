@@ -1,3 +1,7 @@
+# Copyright (c) 2020 The ZMK Contributors
+# Copyright (c) 2026 Dele_XY
+# SPDX-License-Identifier: MIT
+
 if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_VIEW_WIDGET_STATUS)
   zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
   zephyr_library_sources(custom_status_screen.c)

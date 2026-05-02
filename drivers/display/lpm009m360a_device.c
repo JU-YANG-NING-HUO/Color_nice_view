@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2023 The ZMK Contributors
+ * Copyright (c) 2026 Dele_XY
  * SPDX-License-Identifier: Apache-2.0
  *
  * Device registration wrapper for LPM009M360A display driver.
