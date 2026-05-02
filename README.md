@@ -27,29 +27,29 @@ A ZMK module for the Corne keyboard (crkbd) with integrated LPM009M360A color di
 
 ## ⚠️ Important: Pin Configuration Differences
 
-The display pin configuration differs between boards. You may need to adjust the CS pin in `corne.dtsi`:
+The display pin configuration differs between boards. You may need to adjust the CS pin in `corne_color.dtsi`:
 
 ### nice!nano v2
 
 ```
-cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 ```
 
-- CS pin: P0.6 (D1 on Pro Micro)
+- CS pin: P0.28 (D16 on Pro Micro)
 
 ### nrfmicro 1.3
 
 For nrfmicro, you may need to change the CS pin depending on your wiring:
 
 ```
-cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 ```
 
-- CS pin: P0.6 (D1 on Pro Micro)
+- CS pin: P0.28 (D16 on Pro Micro)
 
 ### How to Modify
 
-Edit `boards/shields/corne/corne.dtsi` and find the `&spi0` node:
+Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
 
 ```dts
 &spi0 {
@@ -58,7 +58,7 @@ Edit `boards/shields/corne/corne.dtsi` and find the `&spi0` node:
     pinctrl-0 = <&spi0_default>;
     pinctrl-1 = <&spi0_sleep>;
     pinctrl-names = "default", "sleep";
-    cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;  // Change this for your board
+    cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;  // Change this for your board
 
     lcd0: lcd@0 {
         compatible = "jdi,lpm009m360a";
@@ -71,54 +71,54 @@ Edit `boards/shields/corne/corne.dtsi` and find the `&spi0` node:
 
 | Signal | nice!nano | nrfmicro | Pro Micro Pin |
 | ------ | --------- | -------- | ------------- |
-| SCK    | P0.20     | P0.17    | D2            |
-| MOSI   | P0.17     | P0.15    | D3            |
-| CS     | P0.6      | P0.6\*   | D1            |
+| SCK    | P0.17     | P0.17    | D2            |
+| MOSI   | P0.15     | P0.15    | D3            |
+| CS     | P0.28     | P0.28\*  | D16           |
 
 > **Note**: CS pin may vary based on your PCB design. Check your schematic.
 
 ## Directory Structure
 
 ```
-prospector-zmk-module/
+Color-Corne/
 ├── boards/shields/
-│   └── corne/                      # Keyboard shield with integrated display
-│       ├── corne.dtsi              # Hardware definition (includes display)
-│       ├── corne_left.overlay      # Left half overlay
-│       ├── corne_right.overlay     # Right half overlay
-│       ├── corne_left.conf         # Left half config
-│       ├── corne_right.conf        # Right half config
-│       ├── corne.keymap            # Default keymap (4 layers)
-│       ├── corne.zmk.yml           # Shield metadata
-│       ├── CMakeLists.txt          # Build configuration
-│       ├── Kconfig.shield          # Shield Kconfig
-│       ├── Kconfig.defconfig       # Default Kconfig settings
-│       ├── custom_status_screen.c  # Custom status screen
-│       └── widgets/                # Custom display widgets
-│           ├── status.c/h          # Status widget
+│   └── corne_color/                 # Keyboard shield with integrated display
+│       ├── corne_color.dtsi         # Hardware definition (includes display)
+│       ├── corne_color_left.overlay # Left half overlay
+│       ├── corne_color_right.overlay# Right half overlay
+│       ├── corne_color_left.conf    # Left half config
+│       ├── corne_color_right.conf   # Right half config
+│       ├── corne_color.keymap       # Default keymap (4 layers)
+│       ├── corne_color.zmk.yml      # Shield metadata
+│       ├── CMakeLists.txt           # Build configuration
+│       ├── Kconfig.shield           # Shield Kconfig
+│       ├── Kconfig.defconfig        # Default Kconfig settings
+│       ├── custom_status_screen.c   # Custom status screen
+│       └── widgets/                 # Custom display widgets
+│           ├── status.c/h           # Status widget
 │           ├── peripheral_status.c/h
-│           ├── bolt.c              # Animated bolt
-│           ├── art.c               # Art animations
-│           ├── bt_icons.c          # Bluetooth icons
-│           └── util.c/h            # Utility functions
+│           ├── bolt.c               # Animated bolt
+│           ├── art.c                # Art animations
+│           ├── bt_icons.c           # Bluetooth icons
+│           └── util.c/h             # Utility functions
 │
-├── drivers/display/                # LPM009M360A display driver
-│   ├── lpm009m360a.c               # Driver source code (open source)
-│   ├── lpm009m360a.h               # Driver header
-│   ├── syscall_list.h              # System calls
-│   ├── Kconfig                     # Driver Kconfig
-│   ├── Kconfig.lpm009m360a         # LPM009M360A specific Kconfig
-│   └── CMakeLists.txt              # Driver build config
+├── drivers/display/                 # LPM009M360A display driver
+│   ├── lpm009m360a.c                # Driver source code (open source)
+│   ├── lpm009m360a.h                # Driver header
+│   ├── Kconfig                      # Driver Kconfig
+│   ├── Kconfig.lpm009m360a          # LPM009M360A specific Kconfig
+│   └── CMakeLists.txt               # Driver build config
 │
-├── dts/bindings/display/           # Devicetree bindings
+├── dts/bindings/display/            # Devicetree bindings
 │   └── jdi,lpm009m360a.yaml
 │
-├── config/west.yml                 # West manifest
-├── build.yaml                      # GitHub Actions build matrix
-├── zephyr/module.yml               # Module definition
-├── CMakeLists.txt                  # Root CMake
-├── Kconfig                         # Root Kconfig
-└── README.md                       # This file
+├── include/                         # Header files
+├── config/west.yml                  # West manifest
+├── build.yaml                       # GitHub Actions build matrix
+├── zephyr/module.yml                # Module definition
+├── CMakeLists.txt                   # Root CMake
+├── Kconfig                          # Root Kconfig
+└── README.md                        # This file
 ```
 
 ## Building
@@ -133,11 +133,11 @@ The following configurations are built automatically:
 
 **nice!nano v2 (`nice_nano//zmk`):**
 
-- `corne_left` / `corne_right` / `settings_reset`
+- `corne_color_left` / `corne_color_right` / `settings_reset`
 
 **nrfmicro 1.3 (`nrfmicro/nrf52840/zmk`):**
 
-- `corne_left` / `corne_right` / `settings_reset`
+- `corne_color_left` / `corne_color_right` / `settings_reset`
 
 ### Local Build
 
@@ -148,18 +148,18 @@ west update
 
 # Build for nice!nano v2
 west build -d build/left -b nice_nano//zmk -- \
-    -DSHIELD=corne_left
+    -DSHIELD=corne_color_left
 
 west build -d build/right -b nice_nano//zmk -- \
-    -DSHIELD=corne_right
+    -DSHIELD=corne_color_right
 
 # Build for nrfmicro 1.3
 west build -d build/left -b nrfmicro/nrf52840/zmk -- \
-    -DSHIELD=corne_left
+    -DSHIELD=corne_color_left
 
 # Build with ZMK Studio support
 west build -d build/left -b nice_nano//zmk -S studio-rpc-usb-uart -- \
-    -DSHIELD=corne_left \
+    -DSHIELD=corne_color_left \
     -DCONFIG_ZMK_STUDIO=y
 ```
 
@@ -234,7 +234,7 @@ The default keymap includes 4 layers:
 
 ### Key Configuration Options
 
-The following options are configured in `corne_left.conf` and `corne_right.conf`:
+The following options are configured in `corne_color_left.conf` and `corne_color_right.conf`:
 
 ```
 # Display
