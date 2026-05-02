@@ -6,31 +6,31 @@
 # `artifact-name` to assign a name to distinguish build outputs from each other:
 #
 # board: [ "nice_nano//zmk" ]
-# shield: [ "corne_left", "corne_right" ]
+# shield: [ "corne_color_left", "corne_color_right" ]
 # include:
 #   - board: bdn9_rev2
 #   - board: nice_nano//zmk
 #     shield: reviung41
 #   - board: nice_nano//zmk
-#     shield: corne_left
+#     shield: corne_color_left
 #     snippet: studio-rpc-usb-uart
 #     cmake-args: -DCONFIG_ZMK_STUDIO=y
-#     artifact-name: corne_left_with_studio
+#     artifact-name: corne_color_left_with_studio
 #
 ---
 include:
   # === nice!nano v2 builds ===
   - board: nice_nano//zmk
-    shield: corne_left
+    shield: corne_color_left
   - board: nice_nano//zmk
-    shield: corne_right
+    shield: corne_color_right
   - board: nice_nano//zmk
     shield: settings_reset
 
   # === nrfmicro 1.3 builds ===
   - board: nrfmicro/nrf52840/zmk
-    shield: corne_left
+    shield: corne_color_left
   - board: nrfmicro/nrf52840/zmk
-    shield: corne_right
+    shield: corne_color_right
   - board: nrfmicro/nrf52840/zmk
     shield: settings_reset

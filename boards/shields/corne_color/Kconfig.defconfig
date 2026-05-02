@@ -1,17 +1,17 @@
 # Copyright (c) 2020 The ZMK Contributors
 # SPDX-License-Identifier: MIT
 
-if SHIELD_CORNE_LEFT
+if SHIELD_CORNE_COLOR_LEFT
 
 config ZMK_KEYBOARD_NAME
-    default "Corne"
+    default "Corne Color"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
-endif # SHIELD_CORNE_LEFT
+endif # SHIELD_CORNE_COLOR_LEFT
 
-if SHIELD_CORNE_LEFT || SHIELD_CORNE_RIGHT
+if SHIELD_CORNE_COLOR_LEFT || SHIELD_CORNE_COLOR_RIGHT
 
 config ZMK_SPLIT
     default y
@@ -85,4 +85,4 @@ config ZMK_DISPLAY_STATUS_SCREEN_BUILT_IN
 
 endif # LVGL
 
-endif # SHIELD_CORNE_LEFT || SHIELD_CORNE_RIGHT
+endif # SHIELD_CORNE_COLOR_LEFT || SHIELD_CORNE_COLOR_RIGHT

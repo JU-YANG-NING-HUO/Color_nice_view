@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include "corne.dtsi"
+#include "corne_color.dtsi"
 
 /*
  * Right hand: columns from outer to inner (thumb side)

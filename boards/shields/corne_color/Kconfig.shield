@@ -1,0 +1,8 @@
+# Copyright (c) 2020 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+config SHIELD_CORNE_COLOR_LEFT
+    def_bool $(shields_list_contains,corne_color_left)
+
+config SHIELD_CORNE_COLOR_RIGHT
+    def_bool $(shields_list_contains,corne_color_right)

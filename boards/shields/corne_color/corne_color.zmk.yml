@@ -1,6 +1,6 @@
 file_format: "1"
-id: corne
-name: Corne
+id: corne_color
+name: Corne Color
 type: shield
 url: https://github.com/foostan/crkbd
 requires: [pro_micro]
@@ -9,5 +9,5 @@ features:
   - display
   - studio
 siblings:
-  - corne_left
-  - corne_right
+  - corne_color_left
+  - corne_color_right
