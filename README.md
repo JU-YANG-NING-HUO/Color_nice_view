@@ -71,8 +71,8 @@ Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
 
 | Signal | nice!nano | nrfmicro | Pro Micro Pin |
 | ------ | --------- | -------- | ------------- |
-| SCK    | P0.17     | P0.17    | D2            |
-| MOSI   | P0.15     | P0.15    | D3            |
+| SCK    | P0.20     | P0.17    | D2            |
+| MOSI   | P0.17     | P0.15    | D3            |
 | CS     | P0.6      | P0.6     | D1           |
 
 > **Note**: CS pin may vary based on your PCB design. Check your schematic.
