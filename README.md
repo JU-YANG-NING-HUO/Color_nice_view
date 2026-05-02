@@ -9,12 +9,17 @@ A ZMK module for the Corne keyboard (crkbd) with custom LPM009M360A color displa
 - **Custom Display Driver**: Pre-compiled static library for LPM009M360A with software VCOM support
 - **Custom Status Widgets**: Battery, output, layer, and peripheral status widgets
 
+## Requirements
+
+- **ZMK Version**: main branch (Zephyr 4.1)
+- **Zephyr**: 4.1.0
+
 ## Supported Boards
 
-| Board | SoC | Status |
-|-------|-----|--------|
-| nice!nano | nRF52840 | ✅ Supported |
-| nrfmicro | nRF52840 | ✅ Supported |
+| Board | SoC | Board ID | Status |
+|-------|-----|----------|--------|
+| nice!nano v2 | nRF52840 | `nice_nano//zmk` | ✅ Supported |
+| nrfmicro 1.3 | nRF52840 | `nrfmicro/nrf52840/zmk` | ✅ Supported |
 
 ## Directory Structure
 
@@ -30,9 +35,6 @@ prospector-zmk-module/
 │   │
 │   └── nice_view_color/          # Display shield
 │       ├── nice_view_color.overlay
-│       ├── boards/
-│       │   ├── nice_nano_nrf52840_zmk.overlay
-│       │   └── nrfmicro_nrf52840_zmk.overlay
 │       ├── widgets/              # Custom widgets
 │       └── ...
 │
@@ -56,11 +58,11 @@ This module uses the official ZMK build-user-config workflow. Push to your repos
 
 The following configurations are built automatically:
 
-**nice!nano/nrf52840:**
+**nice!nano v2 (`nice_nano//zmk`):**
 - `corne_left` / `corne_right` (keyboard only)
 - `corne_left nice_view_color` / `corne_right nice_view_color` (with display)
 
-**nrfmicro/nrf52840:**
+**nrfmicro 1.3 (`nrfmicro/nrf52840/zmk`):**
 - `corne_left` / `corne_right` (keyboard only)
 - `corne_left nice_view_color` / `corne_right nice_view_color` (with display)
 
@@ -71,23 +73,33 @@ The following configurations are built automatically:
 west init -l config
 west update
 
-# Build for nice!nano with display
-west build -d build/left -b nice_nano/nrf52840 -- \
-    -DSHIELD=corne_left \
-    -DSHIELD=nice_view_color \
+# Build for nice!nano v2 with display
+west build -d build/left -b nice_nano//zmk -- \
+    -DSHIELD="corne_left nice_view_color" \
     -DCONFIG_ZMK_DISPLAY=y
 
-# Build for nrfmicro with display
-west build -d build/left -b nrfmicro/nrf52840 -- \
-    -DSHIELD=corne_left \
-    -DSHIELD=nice_view_color \
+# Build for nrfmicro 1.3 with display
+west build -d build/left -b nrfmicro/nrf52840/zmk -- \
+    -DSHIELD="corne_left nice_view_color" \
     -DCONFIG_ZMK_DISPLAY=y
 
 # Build with ZMK Studio support
-west build -d build/left -b nice_nano/nrf52840 -S studio-rpc-usb-uart -- \
-    -DSHIELD=corne_left \
-    -DCONFIG_ZMK_STUDIO=y
+west build -d build/left -b nice_nano//zmk -S studio-rpc-usb-uart -- \
+    -DSHIELD="corne_left nice_view_color" \
+    -DCONFIG_ZMK_STUDIO=y \
+    -DCONFIG_ZMK_DISPLAY=y
 ```
+
+## Board Naming Convention (Zephyr 4.1)
+
+With Zephyr 4.1, ZMK uses a new board naming format with the `zmk` variant:
+
+| Old Name (v0.3) | New Name (Zephyr 4.1) |
+|-----------------|----------------------|
+| `nice_nano_v2` | `nice_nano//zmk` |
+| `nice_nano` | `nice_nano@1//zmk` |
+| `nrfmicro_13` | `nrfmicro/nrf52840/zmk` |
+| `nrfmicro_11` | `nrfmicro@1.1/nrf52840/zmk` |
 
 ## Display Configuration
 
@@ -103,12 +115,12 @@ The `nice_view_color` shield uses the JDI LPM009M360A color memory LCD with the 
 
 ### Pin Configuration
 
-The display requires an SPI bus and uses the I2C OLED header pins:
+The display uses the I2C OLED header pins for SPI:
 
 | Signal | Pro Micro Pin | GPIO (nice!nano) |
 |--------|---------------|------------------|
 | SCK    | D2            | P0.17            |
-| MOSI   | D3            | P0.20            |
+| MOSI   | D3            | P0.15            |
 | CS     | D1            | P0.6             |
 
 > **Note**: The nice_view_color adapter uses the I2C OLED header (SDA/SCL) for SPI signals, with D1 (TX) as the CS pin. This follows the nice!view adapter design pattern.
