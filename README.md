@@ -1,13 +1,17 @@
 # ZMK Corne Keyboard Module
 
-A ZMK module for the Corne keyboard (crkbd) with custom LPM009M360A color display support.
+A ZMK module for the Corne keyboard (crkbd) with integrated LPM009M360A color display support.
 
 ## Features
 
-- **Corne Keyboard Shield**: 6-column split keyboard support
-- **nice_view_color Display Shield**: Custom color display using JDI LPM009M360A (72x144 RGB)
+- **Corne Keyboard Shield**: 6-column split keyboard (42 keys)
+- **Integrated Color Display**: JDI LPM009M360A (72x144 RGB) directly in corne shield
 - **Custom Display Driver**: Pre-compiled static library for LPM009M360A with software VCOM support
-- **Custom Status Widgets**: Battery, output, layer, and peripheral status widgets
+- **Custom Status Widgets**: Battery, output, layer, peripheral status, and animated art
+- **ZMK Studio Support**: Ready for ZMK Studio configuration
+- **Split Keyboard**: Full Bluetooth split support
+- **Battery Reporting**: Voltage divider battery monitoring
+- **Low Power**: Sleep mode with configurable timeouts
 
 ## Requirements
 
@@ -16,36 +20,105 @@ A ZMK module for the Corne keyboard (crkbd) with custom LPM009M360A color displa
 
 ## Supported Boards
 
-| Board | SoC | Board ID | Status |
-|-------|-----|----------|--------|
-| nice!nano v2 | nRF52840 | `nice_nano//zmk` | ✅ Supported |
+| Board        | SoC      | Board ID                | Status       |
+| ------------ | -------- | ----------------------- | ------------ |
+| nice!nano v2 | nRF52840 | `nice_nano//zmk`        | ✅ Supported |
 | nrfmicro 1.3 | nRF52840 | `nrfmicro/nrf52840/zmk` | ✅ Supported |
+
+## ⚠️ Important: Pin Configuration Differences
+
+The display pin configuration differs between boards. You may need to adjust the CS pin in `corne.dtsi`:
+
+### nice!nano v2
+
+```
+cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+```
+
+- CS pin: P0.6 (D1 on Pro Micro)
+
+### nrfmicro 1.3
+
+For nrfmicro, you may need to change the CS pin depending on your wiring:
+
+```
+cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+```
+
+- CS pin: P0.6 (D1 on Pro Micro)
+
+### How to Modify
+
+Edit `boards/shields/corne/corne.dtsi` and find the `&spi0` node:
+
+```dts
+&spi0 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&spi0_default>;
+    pinctrl-1 = <&spi0_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;  // Change this for your board
+
+    lcd0: lcd@0 {
+        compatible = "jdi,lpm009m360a";
+        ...
+    };
+};
+```
+
+### Pin Reference Table
+
+| Signal | nice!nano | nrfmicro | Pro Micro Pin |
+| ------ | --------- | -------- | ------------- |
+| SCK    | P0.20     | P0.17    | D2            |
+| MOSI   | P0.17     | P0.15    | D3            |
+| CS     | P0.6      | P0.6\*   | D1            |
+
+> **Note**: CS pin may vary based on your PCB design. Check your schematic.
 
 ## Directory Structure
 
 ```
 prospector-zmk-module/
 ├── boards/shields/
-│   ├── corne/                    # Keyboard shield definition
-│   │   ├── corne.dtsi            # Hardware definition
-│   │   ├── corne_left.overlay    # Left half overlay
-│   │   ├── corne_right.overlay   # Right half overlay
-│   │   ├── corne.keymap          # Default keymap
-│   │   └── ...
-│   │
-│   └── nice_view_color/          # Display shield
-│       ├── nice_view_color.overlay
-│       ├── widgets/              # Custom widgets
-│       └── ...
+│   └── corne/                      # Keyboard shield with integrated display
+│       ├── corne.dtsi              # Hardware definition (includes display)
+│       ├── corne_left.overlay      # Left half overlay
+│       ├── corne_right.overlay     # Right half overlay
+│       ├── corne_left.conf         # Left half config
+│       ├── corne_right.conf        # Right half config
+│       ├── corne.keymap            # Default keymap (4 layers)
+│       ├── corne.zmk.yml           # Shield metadata
+│       ├── CMakeLists.txt          # Build configuration
+│       ├── Kconfig.shield          # Shield Kconfig
+│       ├── Kconfig.defconfig       # Default Kconfig settings
+│       ├── custom_status_screen.c  # Custom status screen
+│       └── widgets/                # Custom display widgets
+│           ├── status.c/h          # Status widget
+│           ├── peripheral_status.c/h
+│           ├── bolt.c              # Animated bolt
+│           ├── art.c               # Art animations
+│           ├── bt_icons.c          # Bluetooth icons
+│           └── util.c/h            # Utility functions
 │
-├── drivers/display/              # LPM009M360A display driver (static library)
-│   ├── liblpm009m360a.a          # Pre-compiled library
-│   ├── lpm009m360a.h             # Header file
-│   └── ...
-├── dts/bindings/display/         # Devicetree bindings
-├── config/west.yml               # West manifest
-├── build.yaml                    # GitHub Actions build matrix
-└── zephyr/module.yml             # Module definition
+├── drivers/display/                # LPM009M360A display driver
+│   ├── liblpm009m360a.a            # Pre-compiled static library
+│   ├── lpm009m360a.h               # Driver header
+│   ├── syscall_list.h              # System calls
+│   ├── Kconfig                     # Driver Kconfig
+│   ├── Kconfig.lpm009m360a         # LPM009M360A specific Kconfig
+│   └── CMakeLists.txt              # Driver build config
+│
+├── dts/bindings/display/           # Devicetree bindings
+│   └── jdi,lpm009m360a.yaml
+│
+├── config/west.yml                 # West manifest
+├── build.yaml                      # GitHub Actions build matrix
+├── zephyr/module.yml               # Module definition
+├── CMakeLists.txt                  # Root CMake
+├── Kconfig                         # Root Kconfig
+└── README.md                       # This file
 ```
 
 ## Building
@@ -59,12 +132,12 @@ This module uses the official ZMK build-user-config workflow. Push to your repos
 The following configurations are built automatically:
 
 **nice!nano v2 (`nice_nano//zmk`):**
-- `corne_left` / `corne_right` (keyboard only)
-- `corne_left nice_view_color` / `corne_right nice_view_color` (with display)
+
+- `corne_left` / `corne_right` / `settings_reset`
 
 **nrfmicro 1.3 (`nrfmicro/nrf52840/zmk`):**
-- `corne_left` / `corne_right` (keyboard only)
-- `corne_left nice_view_color` / `corne_right nice_view_color` (with display)
+
+- `corne_left` / `corne_right` / `settings_reset`
 
 ### Local Build
 
@@ -73,68 +146,120 @@ The following configurations are built automatically:
 west init -l config
 west update
 
-# Build for nice!nano v2 with display
+# Build for nice!nano v2
 west build -d build/left -b nice_nano//zmk -- \
-    -DSHIELD="corne_left nice_view_color" \
-    -DCONFIG_ZMK_DISPLAY=y
+    -DSHIELD=corne_left
 
-# Build for nrfmicro 1.3 with display
+west build -d build/right -b nice_nano//zmk -- \
+    -DSHIELD=corne_right
+
+# Build for nrfmicro 1.3
 west build -d build/left -b nrfmicro/nrf52840/zmk -- \
-    -DSHIELD="corne_left nice_view_color" \
-    -DCONFIG_ZMK_DISPLAY=y
+    -DSHIELD=corne_left
 
 # Build with ZMK Studio support
 west build -d build/left -b nice_nano//zmk -S studio-rpc-usb-uart -- \
-    -DSHIELD="corne_left nice_view_color" \
-    -DCONFIG_ZMK_STUDIO=y \
-    -DCONFIG_ZMK_DISPLAY=y
+    -DSHIELD=corne_left \
+    -DCONFIG_ZMK_STUDIO=y
 ```
 
 ## Board Naming Convention (Zephyr 4.1)
 
 With Zephyr 4.1, ZMK uses a new board naming format with the `zmk` variant:
 
-| Old Name (v0.3) | New Name (Zephyr 4.1) |
-|-----------------|----------------------|
-| `nice_nano_v2` | `nice_nano//zmk` |
-| `nice_nano` | `nice_nano@1//zmk` |
-| `nrfmicro_13` | `nrfmicro/nrf52840/zmk` |
-| `nrfmicro_11` | `nrfmicro@1.1/nrf52840/zmk` |
+| Old Name (v0.3) | New Name (Zephyr 4.1)       |
+| --------------- | --------------------------- |
+| `nice_nano_v2`  | `nice_nano//zmk`            |
+| `nice_nano`     | `nice_nano@1//zmk`          |
+| `nrfmicro_13`   | `nrfmicro/nrf52840/zmk`     |
+| `nrfmicro_11`   | `nrfmicro@1.1/nrf52840/zmk` |
 
 ## Display Configuration
 
-### nice_view_color Shield
+### Integrated LPM009M360A Display
 
-The `nice_view_color` shield uses the JDI LPM009M360A color memory LCD with the following features:
+The display is directly integrated into the corne shield with the following features:
 
 - **Resolution**: 72x144 pixels
-- **Color Depth**: 16-bit RGB565
+- **Color Depth**: 8-bit RGB111
 - **Interface**: SPI
 - **VCOM**: Software-controlled via background thread
 - **Driver**: Pre-compiled static library for optimized performance
 
-### Pin Configuration
+### SPI Pin Configuration
 
 The display uses the I2C OLED header pins for SPI:
 
-| Signal | Pro Micro Pin | GPIO (nice!nano) |
-|--------|---------------|------------------|
-| SCK    | D2            | P0.17            |
-| MOSI   | D3            | P0.15            |
-| CS     | D1            | P0.6             |
+| Signal | GPIO  | Pro Micro Pin | Function            |
+| ------ | ----- | ------------- | ------------------- |
+| SCK    | P0.17 | D2            | SPI Clock           |
+| MOSI   | P0.15 | D3            | SPI MOSI            |
+| MISO   | P0.25 | -             | SPI MISO (not used) |
+| CS     | P0.28 | D16           | Chip Select         |
 
-> **Note**: The nice_view_color adapter uses the I2C OLED header (SDA/SCL) for SPI signals, with D1 (TX) as the CS pin. This follows the nice!view adapter design pattern.
+> **Note**: The display uses the I2C OLED header (SDA/SCL) for SPI signals.
 
 ## Keymap
 
 The default keymap includes 4 layers:
 
-1. **QWERTY**: Default typing layer
-2. **NUMBER**: Numbers and navigation
-3. **SYMBOL**: Symbols and special characters
-4. **Fn**: Function keys and system commands
+### Layer 0: QWERTY
 
-## Customization
+```
+|  TAB |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U  |  I  |  O  |  P  | BKSP |
+| CTRL |  A  |  S  |  D  |  F  |  G  |   |  H  |  J  |  K  |  L  |  ;  |  '   |
+| SHFT |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M  |  ,  |  .  |  /  | ESC  |
+                    | GUI | LWR | SPC |   | ENT | RSE | ALT |
+```
+
+### Layer 1: NUMBER (Lower)
+
+- Number keys (1-0)
+- Navigation (arrows, Home, End, PgUp, PgDn)
+- Bluetooth profile selection (BT1-BT5, BT_CLR)
+
+### Layer 2: SYMBOL (Raise)
+
+- Symbols (!@#$%^&\*())
+- Brackets and quotes ([], {}, etc.)
+- Output selection (USB/BLE)
+
+### Layer 3: Fn
+
+- Function keys (F1-F12)
+- System reset and bootloader
+- Print Screen, Scroll Lock, Pause
+
+## Configuration
+
+### Key Configuration Options
+
+The following options are configured in `corne_left.conf` and `corne_right.conf`:
+
+```
+# Display
+CONFIG_ZMK_DISPLAY=y
+CONFIG_ZMK_SLEEP=y
+CONFIG_ZMK_DISPLAY_BLANK_ON_IDLE=n
+
+# Split Keyboard
+CONFIG_ZMK_SPLIT=y
+CONFIG_ZMK_SPLIT_BLE=y
+
+# ZMK Studio
+CONFIG_ZMK_STUDIO=y
+
+# Battery
+CONFIG_ZMK_BATTERY_REPORTING=y
+
+# Debounce
+CONFIG_ZMK_KSCAN_DEBOUNCE_PRESS_MS=10
+CONFIG_ZMK_KSCAN_DEBOUNCE_RELEASE_MS=10
+
+# Power Management
+CONFIG_ZMK_IDLE_TIMEOUT=180000
+CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=1800000
+```
 
 ### Disable Custom Widget
 
@@ -142,16 +267,6 @@ To use the built-in ZMK widget instead of the custom one, add to your `.conf` fi
 
 ```
 CONFIG_ZMK_DISPLAY_STATUS_SCREEN_BUILT_IN=y
-```
-
-### Display Settings
-
-Key configuration options in your `.conf` file:
-
-```
-CONFIG_ZMK_DISPLAY=y
-CONFIG_LPM009M360A_USE_VCOM_THREAD=y
-CONFIG_LPM009M360A_VCOM_INTERVAL_MS=1000
 ```
 
 ## Hardware
@@ -164,7 +279,7 @@ CONFIG_LPM009M360A_VCOM_INTERVAL_MS=1000
 - Corne keyboard design by [foostan](https://github.com/foostan)
 - ZMK firmware by [zmkfirmware](https://github.com/zmkfirmware)
 - Display driver based on ZMK contributors' work
-- **nice_view_color design inspired by [nice!view](https://nicekeyboards.com/nice-view/) by Nice Keyboards**
+- Custom widgets inspired by [nice!view](https://nicekeyboards.com/nice-view/) by Nice Keyboards
 
 ## Support This Project
 
@@ -179,11 +294,13 @@ Your support is greatly appreciated!
 This project is provided for personal, non-commercial use only.
 
 **You may:**
+
 - Use this software for personal projects
 - Modify the code for your own use
 - Share the code with others for non-commercial purposes
 
 **You may NOT:**
+
 - Use this software for commercial purposes
 - Sell products based on this software without explicit permission
 - Remove or modify this license notice

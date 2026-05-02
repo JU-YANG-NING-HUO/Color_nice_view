@@ -19,38 +19,18 @@
 #
 ---
 include:
-  # === nice!nano v2 builds (default revision) ===
-  # Corne keyboard only (no display)
+  # === nice!nano v2 builds ===
   - board: nice_nano//zmk
     shield: corne_left
   - board: nice_nano//zmk
     shield: corne_right
-
-  # Corne with nice_view_color display
-  - board: nice_nano//zmk
-    shield: corne_left nice_view_color
-    cmake-args: -DCONFIG_ZMK_DISPLAY=y
-  - board: nice_nano//zmk
-    shield: corne_right nice_view_color
-    cmake-args: -DCONFIG_ZMK_DISPLAY=y
-
-  # === nrfmicro 1.3 builds ===
-  # Corne keyboard only (no display)
-  - board: nrfmicro/nrf52840/zmk
-    shield: corne_left
-  - board: nrfmicro/nrf52840/zmk
-    shield: corne_right
-
-  # Corne with nice_view_color display
-  - board: nrfmicro/nrf52840/zmk
-    shield: corne_left nice_view_color
-    cmake-args: -DCONFIG_ZMK_DISPLAY=y
-  - board: nrfmicro/nrf52840/zmk
-    shield: corne_right nice_view_color
-    cmake-args: -DCONFIG_ZMK_DISPLAY=y
-
-  # Settings reset
   - board: nice_nano//zmk
     shield: settings_reset
+
+  # === nrfmicro 1.3 builds ===
+  - board: nrfmicro/nrf52840/zmk
+    shield: corne_left
+  - board: nrfmicro/nrf52840/zmk
+    shield: corne_right
   - board: nrfmicro/nrf52840/zmk
     shield: settings_reset
