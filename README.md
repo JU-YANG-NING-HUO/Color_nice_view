@@ -6,7 +6,7 @@ A ZMK module for the Corne keyboard (crkbd) with integrated LPM009M360A color di
 
 - **Corne Keyboard Shield**: 6-column split keyboard (42 keys)
 - **Integrated Color Display**: JDI LPM009M360A (72x144 RGB) directly in corne shield
-- **Custom Display Driver**: Pre-compiled static library for LPM009M360A with software VCOM support
+- **Open Source Display Driver**: Full source code for LPM009M360A with software VCOM support
 - **Custom Status Widgets**: Battery, output, layer, peripheral status, and animated art
 - **ZMK Studio Support**: Ready for ZMK Studio configuration
 - **Split Keyboard**: Full Bluetooth split support
@@ -103,7 +103,7 @@ prospector-zmk-module/
 │           └── util.c/h            # Utility functions
 │
 ├── drivers/display/                # LPM009M360A display driver
-│   ├── liblpm009m360a.a            # Pre-compiled static library
+│   ├── lpm009m360a.c               # Driver source code (open source)
 │   ├── lpm009m360a.h               # Driver header
 │   ├── syscall_list.h              # System calls
 │   ├── Kconfig                     # Driver Kconfig
@@ -184,7 +184,7 @@ The display is directly integrated into the corne shield with the following feat
 - **Color Depth**: 8-bit RGB111
 - **Interface**: SPI
 - **VCOM**: Software-controlled via background thread
-- **Driver**: Pre-compiled static library for optimized performance
+- **Driver**: Open source with full source code for transparency and customization
 
 ### SPI Pin Configuration
 
@@ -274,6 +274,17 @@ CONFIG_ZMK_DISPLAY_STATUS_SCREEN_BUILT_IN=y
 - [Corne Keyboard](https://github.com/foostan/crkbd) by foostan
 - [JDI LPM009M360A Display](https://www.j-display.com/product/lpm.html)
 
+## Why Open Source?
+
+This project was initially released with a pre-compiled static library for the display driver. However, I discovered that the closed-source approach resulted in suboptimal display performance. After testing, I found that compiling from source provides significantly better performance and smoother animations.
+
+By open-sourcing the driver:
+
+- Users get the best possible display performance
+- The community can review, learn from, and improve the code
+- Issues can be diagnosed and fixed more easily
+- It aligns with the open-source spirit of ZMK and Zephyr
+
 ## Credits
 
 - Corne keyboard design by [foostan](https://github.com/foostan)
@@ -291,7 +302,7 @@ Your support is greatly appreciated!
 
 ## License
 
-This project is provided for personal, non-commercial use only.
+This project is licensed under the MIT License with additional commercial use restrictions.
 
 **You may:**
 
@@ -303,12 +314,6 @@ This project is provided for personal, non-commercial use only.
 
 - Use this software for commercial purposes
 - Sell products based on this software without explicit permission
-- Remove or modify this license notice
+- Remove or modify the license notices
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+See the [LICENSE](LICENSE) file for details. The LPM009M360A display driver contains additional copyright notices that also prohibit commercial use.
