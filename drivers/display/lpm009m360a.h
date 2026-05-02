@@ -1,7 +1,12 @@
 /*
  * Copyright (c) 2023 Taisheng WANG <wstrn66@gmail.com>
+ * Copyright (c) 2026 Dele_XY
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * IMPORTANT: This software is provided for personal, non-commercial use only.
+ * Commercial use, including selling products based on this software, is
+ * strictly prohibited without explicit written permission from the author.
  */
 #ifndef LPM009M360A_DISPLAY_DRIVER_H__
 #define LPM009M360A_DISPLAY_DRIVER_H__
