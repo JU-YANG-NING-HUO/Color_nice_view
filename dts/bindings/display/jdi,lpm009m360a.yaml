@@ -1,0 +1,59 @@
+# Copyright (c) 2025 Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  JDI LPM009M360A 72x144 RGB111 8-color Memory LCD.
+  This driver uses pure software VCOM mode. The VCOM polarity inversion
+  required to prevent DC bias buildup (which causes the screen to fade to black)
+  is handled entirely via SPI commands using a background timer.
+
+  This makes it ideal for hardware designs where the EXTCOMIN and DISP pins
+  are physically tied low or left unconnected on the PCB.
+
+compatible: "jdi,lpm009m360a"
+
+include: [spi-device.yaml, display-controller.yaml]
+
+properties:
+  width:
+    type: int
+    description: Display width in pixels (default 72)
+    default: 72
+
+  height:
+    type: int
+    description: Display height in pixels (default 144)
+    default: 144
+
+  rotation:
+    type: int
+    default: 0
+    description: |
+      Display rotation angle.
+      0: 0°, 1: 90°, 2: 180°, 3: 270°.
+    enum: [0, 1, 2, 3]
+
+  reverse:
+    type: int
+    default: 0
+    description: |
+      Reverse display colors (0=normal, 1=inverted).
+    enum: [0, 1]
+
+  color-mode:
+    type: int
+    required: true
+    description: |
+      SPI command color mode bits. Determines the pixel format sent to the display
+      and the bytes per line:
+
+  serial-vcom-inversion:
+    type: boolean
+    description: Enable software serial VCOM inversion mode
+
+  serial-vcom-interval:
+    type: int
+    default: 100
+    description: |
+      Software VCOM inversion interval in milliseconds.
+      Recommended range: 50-200 ms. Set to 0 to disable (not recommended).

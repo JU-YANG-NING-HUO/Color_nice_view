@@ -1,0 +1,56 @@
+# This file generates the GitHub Actions matrix.
+# For simple board + shield combinations, add them to the top level board and
+# shield arrays, for more control, add individual board + shield combinations
+# to the `include` property. You can also use the `cmake-args` property to
+# pass flags to the build command, `snippet` to add a Zephyr snippet, and
+# `artifact-name` to assign a name to distinguish build outputs from each other:
+#
+# board: [ "nice_nano/nrf52840" ]
+# shield: [ "corne_left", "corne_right" ]
+# include:
+#   - board: bdn9_rev2
+#   - board: nice_nano/nrf52840
+#     shield: reviung41
+#   - board: nice_nano/nrf52840
+#     shield: corne_left
+#     snippet: studio-rpc-usb-uart
+#     cmake-args: -DCONFIG_ZMK_STUDIO=y
+#     artifact-name: corne_left_with_studio
+#
+---
+include:
+  # === nice!nano builds ===
+  # Corne keyboard only (no display)
+  - board: nice_nano/nrf52840
+    shield: corne_left
+  - board: nice_nano/nrf52840
+    shield: corne_right
+
+  # Corne with nice_view_color display
+  - board: nice_nano/nrf52840
+    shield: corne_left nice_view_color
+    cmake-args: -DCONFIG_ZMK_DISPLAY=y
+  - board: nice_nano/nrf52840
+    shield: corne_right nice_view_color
+    cmake-args: -DCONFIG_ZMK_DISPLAY=y
+
+  # === nrfmicro builds ===
+  # Corne keyboard only (no display)
+  - board: nrfmicro/nrf52840
+    shield: corne_left
+  - board: nrfmicro/nrf52840
+    shield: corne_right
+
+  # Corne with nice_view_color display
+  - board: nrfmicro/nrf52840
+    shield: corne_left nice_view_color
+    cmake-args: -DCONFIG_ZMK_DISPLAY=y
+  - board: nrfmicro/nrf52840
+    shield: corne_right nice_view_color
+    cmake-args: -DCONFIG_ZMK_DISPLAY=y
+
+  # Settings reset
+  - board: nice_nano/nrf52840
+    shield: settings_reset
+  - board: nrfmicro/nrf52840
+    shield: settings_reset

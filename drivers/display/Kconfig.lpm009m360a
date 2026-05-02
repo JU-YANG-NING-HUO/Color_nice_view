@@ -1,0 +1,44 @@
+config LPM009M360A
+    bool "JDI LPM009M360A Color Memory LCD driver"
+    select SPI
+    help
+      Enable driver for JDI LPM009M360A 72x144 Color Memory LCD.
+
+if LPM009M360A
+
+config LPM009M360A_USE_VCOM_THREAD
+    bool "Enable background software VCOM thread"
+    default y
+    help
+      Enable a background thread to toggle VCOM via SPI. Required if
+      EXTCOMIN pin is physically tied low on your PCB.
+
+config LPM009M360A_VCOM_THREAD_PRIO
+    int "VCOM thread priority"
+    default 100
+    depends on LPM009M360A_USE_VCOM_THREAD
+    help
+      Priority of the VCOM thread. Higher number = lower priority.
+      Default 10 avoids interfering with ZMK BLE/USB tasks.
+
+config LPM009M360A_VCOM_THREAD_STACK_SIZE
+    int "VCOM thread stack size (bytes)"
+    default 512
+    depends on LPM009M360A_USE_VCOM_THREAD
+    help
+      Stack size for the VCOM toggle thread.
+
+config LPM009M360A_VCOM_INTERVAL_MS
+    int "VCOM toggle interval in milliseconds"
+    default 1000
+    depends on LPM009M360A_USE_VCOM_THREAD
+    help
+      Interval between software VCOM toggles. 1000ms is safe for JDI.
+
+config LPM009M360A_INIT_PRIORITY
+    int "Display initialization priority"
+    default 80
+    help
+      Device driver initialization priority.
+
+endif # LPM009M360A
