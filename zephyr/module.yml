@@ -1,4 +1,4 @@
-name: zmk-keyboard-corne
+name: zmk-keyboard-corne-color
 build:
   cmake: .
   kconfig: Kconfig
