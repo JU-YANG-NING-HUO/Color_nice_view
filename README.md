@@ -32,20 +32,20 @@ The display pin configuration differs between boards. You may need to adjust the
 ### nice!nano v2
 
 ```
-cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 ```
 
-- CS pin: P0.28 (D16 on Pro Micro)
+- CS pin: P0.6 (D1 on Pro Micro)
 
 ### nrfmicro 1.3
 
 For nrfmicro, you may need to change the CS pin depending on your wiring:
 
 ```
-cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 ```
 
-- CS pin: P0.28 (D16 on Pro Micro)
+- CS pin: P0.6 (D1 on Pro Micro)
 
 ### How to Modify
 
@@ -58,7 +58,7 @@ Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
     pinctrl-0 = <&spi0_default>;
     pinctrl-1 = <&spi0_sleep>;
     pinctrl-names = "default", "sleep";
-    cs-gpios = <&gpio0 28 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;  // Change this for your board
+    cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;  // Change this for your board
 
     lcd0: lcd@0 {
         compatible = "jdi,lpm009m360a";
@@ -73,7 +73,7 @@ Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
 | ------ | --------- | -------- | ------------- |
 | SCK    | P0.17     | P0.17    | D2            |
 | MOSI   | P0.15     | P0.15    | D3            |
-| CS     | P0.28     | P0.28\*  | D16           |
+| CS     | P0.6      | P0.6     | D1           |
 
 > **Note**: CS pin may vary based on your PCB design. Check your schematic.
 
@@ -195,7 +195,7 @@ The display uses the I2C OLED header pins for SPI:
 | SCK    | P0.17 | D2            | SPI Clock           |
 | MOSI   | P0.15 | D3            | SPI MOSI            |
 | MISO   | P0.25 | -             | SPI MISO (not used) |
-| CS     | P0.28 | D16           | Chip Select         |
+| CS     | P0.6  | D1            | Chip Select         |
 
 > **Note**: The display uses the I2C OLED header (SDA/SCL) for SPI signals.
 
