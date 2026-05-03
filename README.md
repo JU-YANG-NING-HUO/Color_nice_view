@@ -385,4 +385,5 @@ This project is licensed under the MIT License with additional commercial use re
 - Sell products based on this software without explicit permission
 - Remove or modify the license notices
 
-See the [LICENSE](LICENSE) file for details. The LPM009M360A display driver contains additional copyright notices that also prohibit commercial use.
+If you're a user in China, you can find me on my Xianyu (闲鱼) store:
+https://m.tb.cn/h.ixqP4hX?tk=deZd5mSigjs
