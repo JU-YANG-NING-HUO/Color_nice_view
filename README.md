@@ -27,7 +27,7 @@ A ZMK module for the Corne keyboard (crkbd) with integrated LPM009M360A color di
 
 ## ⚠️ Important: Pin Configuration Differences
 
-The display pin configuration differs between boards. You may need to adjust the CS pin in `corne_color.dtsi`:
+The display pin configuration differs between boards. You may need to adjust the CS pin in `corne.dtsi`:
 
 ### nice!nano v2
 
@@ -49,7 +49,7 @@ cs-gpios = <&gpio0 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 
 ### How to Modify
 
-Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
+Edit `boards/shields/corne/corne.dtsi` and find the `&spi0` node:
 
 ```dts
 &spi0 {
@@ -73,52 +73,52 @@ Edit `boards/shields/corne_color/corne_color.dtsi` and find the `&spi0` node:
 | ------ | --------- | -------- | ------------- |
 | SCK    | P0.20     | P0.17    | D2            |
 | MOSI   | P0.17     | P0.15    | D3            |
-| CS     | P0.6      | P0.6     | D1           |
+| CS     | P0.6      | P0.6     | D1            |
 
 > **Note**: CS pin may vary based on your PCB design. Check your schematic.
 
 ## Directory Structure
 
 ```
-Color-Corne/
+prospector-zmk-module/
 ├── boards/shields/
-│   └── corne_color/                 # Keyboard shield with integrated display
-│       ├── corne_color.dtsi         # Hardware definition (includes display)
-│       ├── corne_color_left.overlay # Left half overlay
-│       ├── corne_color_right.overlay# Right half overlay
-│       ├── corne_color_left.conf    # Left half config
-│       ├── corne_color_right.conf   # Right half config
-│       ├── corne_color.keymap       # Default keymap (4 layers)
-│       ├── corne_color.zmk.yml      # Shield metadata
-│       ├── CMakeLists.txt           # Build configuration
-│       ├── Kconfig.shield           # Shield Kconfig
-│       ├── Kconfig.defconfig        # Default Kconfig settings
-│       ├── custom_status_screen.c   # Custom status screen
-│       └── widgets/                 # Custom display widgets
-│           ├── status.c/h           # Status widget
+│   └── corne/                      # Keyboard shield with integrated display
+│       ├── corne.dtsi              # Hardware definition (includes display)
+│       ├── corne_left.overlay      # Left half overlay
+│       ├── corne_right.overlay     # Right half overlay
+│       ├── corne_left.conf         # Left half config
+│       ├── corne_right.conf        # Right half config
+│       ├── corne.keymap            # Default keymap (4 layers)
+│       ├── corne.zmk.yml           # Shield metadata
+│       ├── CMakeLists.txt          # Build configuration
+│       ├── Kconfig.shield          # Shield Kconfig
+│       ├── Kconfig.defconfig       # Default Kconfig settings
+│       ├── custom_status_screen.c  # Custom status screen
+│       └── widgets/                # Custom display widgets
+│           ├── status.c/h          # Status widget
 │           ├── peripheral_status.c/h
-│           ├── bolt.c               # Animated bolt
-│           ├── art.c                # Art animations
-│           ├── bt_icons.c           # Bluetooth icons
-│           └── util.c/h             # Utility functions
+│           ├── bolt.c              # Animated bolt
+│           ├── art.c               # Art animations
+│           ├── bt_icons.c          # Bluetooth icons
+│           └── util.c/h            # Utility functions
 │
-├── drivers/display/                 # LPM009M360A display driver
-│   ├── lpm009m360a.c                # Driver source code (open source)
-│   ├── lpm009m360a.h                # Driver header
-│   ├── Kconfig                      # Driver Kconfig
-│   ├── Kconfig.lpm009m360a          # LPM009M360A specific Kconfig
-│   └── CMakeLists.txt               # Driver build config
+├── drivers/display/                # LPM009M360A display driver
+│   ├── lpm009m360a.c               # Driver source code (open source)
+│   ├── lpm009m360a.h               # Driver header
+│   ├── syscall_list.h              # System calls
+│   ├── Kconfig                     # Driver Kconfig
+│   ├── Kconfig.lpm009m360a         # LPM009M360A specific Kconfig
+│   └── CMakeLists.txt              # Driver build config
 │
-├── dts/bindings/display/            # Devicetree bindings
+├── dts/bindings/display/           # Devicetree bindings
 │   └── jdi,lpm009m360a.yaml
 │
-├── include/                         # Header files
-├── config/west.yml                  # West manifest
-├── build.yaml                       # GitHub Actions build matrix
-├── zephyr/module.yml                # Module definition
-├── CMakeLists.txt                   # Root CMake
-├── Kconfig                          # Root Kconfig
-└── README.md                        # This file
+├── config/west.yml                 # West manifest
+├── build.yaml                      # GitHub Actions build matrix
+├── zephyr/module.yml               # Module definition
+├── CMakeLists.txt                  # Root CMake
+├── Kconfig                         # Root Kconfig
+└── README.md                       # This file
 ```
 
 ## Building
@@ -133,11 +133,11 @@ The following configurations are built automatically:
 
 **nice!nano v2 (`nice_nano//zmk`):**
 
-- `corne_color_left` / `corne_color_right` / `settings_reset`
+- `corne_left` / `corne_right` / `settings_reset`
 
 **nrfmicro 1.3 (`nrfmicro/nrf52840/zmk`):**
 
-- `corne_color_left` / `corne_color_right` / `settings_reset`
+- `corne_left` / `corne_right` / `settings_reset`
 
 ### Local Build
 
@@ -148,18 +148,18 @@ west update
 
 # Build for nice!nano v2
 west build -d build/left -b nice_nano//zmk -- \
-    -DSHIELD=corne_color_left
+    -DSHIELD=corne_left
 
 west build -d build/right -b nice_nano//zmk -- \
-    -DSHIELD=corne_color_right
+    -DSHIELD=corne_right
 
 # Build for nrfmicro 1.3
 west build -d build/left -b nrfmicro/nrf52840/zmk -- \
-    -DSHIELD=corne_color_left
+    -DSHIELD=corne_left
 
 # Build with ZMK Studio support
 west build -d build/left -b nice_nano//zmk -S studio-rpc-usb-uart -- \
-    -DSHIELD=corne_color_left \
+    -DSHIELD=corne_left \
     -DCONFIG_ZMK_STUDIO=y
 ```
 
@@ -195,7 +195,7 @@ The display uses the I2C OLED header pins for SPI:
 | SCK    | P0.17 | D2            | SPI Clock           |
 | MOSI   | P0.15 | D3            | SPI MOSI            |
 | MISO   | P0.25 | -             | SPI MISO (not used) |
-| CS     | P0.6  | D1            | Chip Select         |
+| CS     | P0.06 | D16           | Chip Select         |
 
 > **Note**: The display uses the I2C OLED header (SDA/SCL) for SPI signals.
 
@@ -234,7 +234,7 @@ The default keymap includes 4 layers:
 
 ### Key Configuration Options
 
-The following options are configured in `corne_color_left.conf` and `corne_color_right.conf`:
+The following options are configured in `corne_left.conf` and `corne_right.conf`:
 
 ```
 # Display
@@ -268,6 +268,75 @@ To use the built-in ZMK widget instead of the custom one, add to your `.conf` fi
 ```
 CONFIG_ZMK_DISPLAY_STATUS_SCREEN_BUILT_IN=y
 ```
+
+## Customizing Display Images
+
+The status screen displays custom images (like the mountain artwork). You can replace these with your own images.
+
+### Step-by-Step Guide
+
+#### 1. Prepare Your Image
+
+- Download or create an image you want to display
+- The LPM009M360A display resolution is **72x144 pixels**
+- For best results, use images that match these dimensions or smaller
+
+#### 2. Resize the Image
+
+Using Adobe Photoshop (or any image editor):
+
+1. Open your image in Photoshop
+2. Go to **Image → Image Size**
+3. Set width to **72 pixels** and height to **144 pixels** (or your desired size)
+4. Ensure resolution is set to **72 PPI**
+5. Export as **PNG** or **BMP** format
+
+#### 3. Convert to C Array
+
+1. Visit [LVGL Image Converter](https://lvgl.io/tools/imageconverter)
+2. Configure the settings:
+   - **Color format**: RGB565 (16-bit)
+   - **Output format**: C array
+3. Upload your resized image
+4. Click **Convert** and download the generated `.c` file
+
+#### 4. Update the Code
+
+1. Open `boards/shields/corne_color/widgets/art.c`
+2. Find the image array you want to replace (e.g., `mountain_map[]`)
+3. Replace the hex values with the new array from the converter
+4. Update the image descriptor at the end of the array:
+
+```c
+const lv_img_dsc_t mountain = {
+    .header.w = 72,        // Your image width
+    .header.h = 144,       // Your image height
+    .header.cf = LV_COLOR_FORMAT_RGB565,
+    .data_size = 72 * 144 * 2,  // width * height * 2 bytes
+    .data = mountain_map,
+};
+```
+
+#### 5. Build the Firmware
+
+After making changes:
+
+```bash
+# Local build
+west build -d build/left -b nice_nano//zmk -- \
+    -DSHIELD=corne_color_left
+
+# Or push to GitHub and let Actions build automatically
+git add .
+git commit -m "Update display image"
+git push
+```
+
+### Image Tips
+
+- **Color depth**: The display uses RGB565 (16-bit color). Colors may appear slightly different from your original image.
+- **File size**: Large images consume RAM. Keep images small for best performance.
+- **Multiple images**: You can define multiple image arrays in `art.c` and switch between them programmatically.
 
 ## Hardware
 
